@@ -1,0 +1,247 @@
+ body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fde68a;
+            /* Amber 200 - A nice yellow */
+            color: #171717;
+            /* Neutral 900 - Dark black */
+            overflow-x: hidden;
+            /* Prevent horizontal scroll from giant text */
+        }
+
+        /* Base styling for each full-screen section */
+        .section-wrapper {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 1rem;
+            overflow: hidden;
+            /* Hide overflow for giant text */
+            position: relative;
+        }
+
+        /* Giant heading text, styled like the screenshots */
+        .giant-text {
+            font-size: clamp(6rem, 25vw, 18rem);
+            /* Responsive font size */
+            font-weight: 900;
+            /* Extra black */
+            line-height: 1;
+            letter-spacing: -0.05em;
+            text-align: center;
+        }
+
+        /* Styling for the black info bar */
+        .info-bar {
+            background-color: #171717;
+            color: #fde68a;
+            /* Amber 200 */
+            padding: 0.5rem 1.5rem;
+            border-radius: 9999px;
+            /* Full pill shape */
+            font-weight: 600;
+            text-align: center;
+        }
+
+        /* Project card for horizontal scroll */
+        .project-card {
+            flex-shrink: 0;
+            width: 300px;
+            height: 400px;
+            background-color: #404040;
+            /* Neutral 700 */
+            color: white;
+            border-radius: 1.5rem;
+            /* More rounded */
+            overflow: hidden;
+            transition: all 0.3s ease;
+            scroll-snap-align: center;
+            /* Snap card to center */
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Add zoom effect to image on card hover */
+        .project-card img {
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Optimize project card for transform */
+        .project-card {
+            will-change: transform;
+        }
+
+        /* Black circle element */
+        .black-circle {
+            background-color: #171717;
+            color: #fde68a;
+            width: 300px;
+            height: 300px;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.5rem;
+            padding: 2rem;
+            margin: 2rem;
+        }
+
+        /* Custom scrollbar for project section */
+        .project-scroll::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .project-scroll::-webkit-scrollbar-track {
+            background: #fcd34d;
+            /* Amber 300 */
+        }
+
+        .project-scroll::-webkit-scrollbar-thumb {
+            background: #171717;
+            border-radius: 4px;
+        }
+
+        /* Cursor for draggable scroll */
+        .project-scroll.active {
+            cursor: grabbing;
+        }
+
+        .project-scroll {
+            cursor: grab;
+            scroll-snap-type: x mandatory;
+            /* Enable horizontal snap */
+            scroll-padding: 0 1rem;
+            /* Ensure cards don't snap to the very edge */
+        }
+
+        /* Prevent text selection while dragging */
+        .project-card {
+            user-select: none;
+        }
+
+        /* --- Animation Classes --- */
+
+        /* For content blocks, cards, etc. */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        /* For the giant background text */
+        .giant-text-reveal {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        /* For the black circle */
+        .black-circle-reveal {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        /* For project cards */
+        .project-card-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+        }
+
+        .is-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Staggered animation for home page text */
+        #home .giant-text span {
+            display: inline-block;
+            /* Required for transform */
+            opacity: 0;
+            transform: translateY(20px) scale(0.9);
+            animation: fadeInLetter 0.5s ease-out forwards;
+        }
+
+        #home .info-bar {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.5s ease-out 0.8s forwards;
+            /* Delay after letters */
+        }
+
+        @keyframes fadeInLetter {
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Staggering delays for "YOUR NAME" */
+        #home .giant-text div:nth-child(1) span:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        #home .giant-text div:nth-child(1) span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        #home .giant-text div:nth-child(1) span:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        #home .giant-text div:nth-child(1) span:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        #home .giant-text div:nth-child(2) span:nth-child(1) {
+            animation-delay: 0.5s;
+        }
+
+        #home .giant-text div:nth-child(2) span:nth-child(2) {
+            animation-delay: 0.6s;
+        }
+
+        #home .giant-text div:nth-child(2) span:nth-child(3) {
+            animation-delay: 0.7s;
+        }
+
+        #home .giant-text div:nth-child(2) span:nth-child(4) {
+            animation-delay: 0.8s;
+        }
+
+        /* Override hover to work with the reveal */
+        .project-card-reveal.is-visible:hover {
+            transform: translateY(-10px) !important;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .project-card:hover {
+            /* Keep the original hover effect for non-JS scenarios */
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Parallax class for giant text */
+        .parallax-text {
+            transition: transform 0.1s linear;
+            will-change: transform;
+        }
